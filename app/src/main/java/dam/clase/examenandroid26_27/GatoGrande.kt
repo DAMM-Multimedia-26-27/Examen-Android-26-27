@@ -11,6 +11,13 @@ import androidx.core.view.WindowInsetsCompat
 
 class GatoGrande : AppCompatActivity() {
 
+    val listaMensajes = listOf(
+        "Hola buenos días",
+        "Que difícil son los intents",
+        "Quiero mi 10",
+        "Este gato es monísimo"
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -21,11 +28,16 @@ class GatoGrande : AppCompatActivity() {
             insets
         }
 
-        TODO("Ejercicio 3")
+        val gato = intent.extras?.getInt("gato") ?: 0
+        val gatoRes = gatoToRes(gato)
+        val draw = AppCompatResources.getDrawable(this, gatoRes)
+        findViewById<ImageView>(R.id.gatoGrande).setImageDrawable(draw)
     }
 
     override fun onResume() {
         super.onResume()
-        TODO("Ejercicio 3")
+        val posAleatoria = randint(0, listaMensajes.size - 1)
+        findViewById<TextView>(R.id.textRandom)
+            .text = listaMensajes[posAleatoria]
     }
 }

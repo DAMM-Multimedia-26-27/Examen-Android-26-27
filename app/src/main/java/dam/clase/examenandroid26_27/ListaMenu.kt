@@ -21,6 +21,19 @@ class ListaMenu : AppCompatActivity() {
             insets
         }
 
-        TODO("Ejercicio 1")
+        //TODO("Ejercicio 1")
+        val textNombre = findViewById<EditText>(R.id.editNombre)
+        val textCantidad = findViewById<EditText>(R.id.editCantidad)
+
+        findViewById<Button>(R.id.bAnnadeElemento).setOnClickListener {
+            ListaDeLaCompra.instance.lista.annadir(
+                textNombre.text.toString(),
+                Integer.parseInt(textCantidad.text.toString()))
+        }
+
+        findViewById<Button>(R.id.bVerLista).setOnClickListener {
+            val intent = Intent(this, ListaVer::class.java)
+            startActivity(intent)
+        }
     }
 }

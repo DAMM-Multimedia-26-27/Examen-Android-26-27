@@ -14,14 +14,14 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:text="Lista de la compra"
-        app:layout_constraintBottom_toTopOf="@+id/bPiPaTi"
+        app:layout_constraintBottom_toTopOf="@+id/bBoveda"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/gatoMain" />
 
     <Button
-        android:id="@+id/bPiPaTi"
+        android:id="@+id/bBoveda"
         android:layout_width="0dp"
         android:layout_height="86dp"
         android:layout_marginStart="16dp"

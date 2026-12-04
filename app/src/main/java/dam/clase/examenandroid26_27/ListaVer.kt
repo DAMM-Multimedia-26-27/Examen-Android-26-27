@@ -20,6 +20,11 @@ class ListaVer : AppCompatActivity() {
             insets
         }
 
-        TODO("Ejercicio 1")
+        //TODO("Ejercicio 1")
+        val recycler = findViewById<RecyclerView>(R.id.lista)
+        val adapter = AdaptadorLista()
+        recycler.adapter = adapter
+        val layoutManager = LinearLayoutManager(this)
+        recycler.layoutManager = layoutManager
     }
 }

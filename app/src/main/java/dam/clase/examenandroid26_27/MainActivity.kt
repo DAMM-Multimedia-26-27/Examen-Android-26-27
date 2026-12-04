@@ -1,6 +1,7 @@
 package dam.clase.examenandroid26_27
 
 import android.content.Intent
+import android.media.Image
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
@@ -23,11 +24,30 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        TODO("Main Activity")
+        findViewById<Button>(R.id.bGestionLista).setOnClickListener {
+            val intent = Intent(this, ListaMenu::class.java)
+            startActivity(intent)
+        }
+
+        findViewById<Button>(R.id.bBoveda).setOnClickListener {
+            val intent = Intent(this, BovedaActivity::class.java)
+            startActivity(intent)
+        }
+
+        findViewById<ImageView>(R.id.gatoMain).setOnClickListener {
+            val intent = Intent(this, GatoGrande::class.java)
+            intent.putExtra("gato", gato)
+            startActivity(intent)
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        TODO("Ejercicio 3")
+        //TODO("Ejercicio 3")
+        gato = randint(0, 3)
+        findViewById<ImageView>(R.id.gatoMain)
+            .setImageDrawable(
+                AppCompatResources.getDrawable(
+                    this, gatoToRes(gato)))
     }
 }
